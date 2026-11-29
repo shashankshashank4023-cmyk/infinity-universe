@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --iu-bg: #050507;
+  --iu-surface: #0C0D12;
+  --iu-elevated: #151720;
+  --iu-gold: #E8B85D;
+  --iu-champagne: #F5D06B;
+  --iu-ember: #E86A42;
+  --iu-ink: #FAF7F0;
+  --iu-muted: #A39F96;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #050507;
+  color: #FAF7F0;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+@keyframes iuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.iu-fade-in {
+  animation: iuFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* High-FPS mobile-friendly architectural card surface (avoids expensive blur jank while scrolling) */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(21, 23, 32, 0.92), rgba(10, 11, 16, 0.96));
+  border: 1px solid rgba(250, 247, 240, 0.09);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(250, 247, 240, 0.06);
+}
+
+.av-hud,
+.iu-hud {
+  background: rgba(12, 13, 18, 0.88);
+  border: 1px solid rgba(250, 247, 240, 0.11);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.78);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .av-hud,
+  .iu-hud {
+    backdrop-filter: blur(14px) saturate(115%);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+  }
+}
+
+.av-btn-primary,
+.iu-btn-primary {
+  background: linear-gradient(135deg, #FAF7F0 0%, #F5D06B 100%);
+  color: #050507;
+  box-shadow: 0 10px 28px rgba(232, 184, 93, 0.18);
+}
+
+.av-btn-primary:hover,
+.iu-btn-primary:hover {
+  background: #E8B85D;
+  box-shadow: 0 14px 36px rgba(232, 184, 93, 0.34);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 184, 93, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 184, 93, 0.62);
+}
