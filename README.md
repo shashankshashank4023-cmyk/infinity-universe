@@ -2,9 +2,6 @@
 
 An interactive 3D space observatory and scientific museum built with React, Vite, Three.js (`@react-three/fiber` & `@react-three/drei`), Tailwind CSS, `satellite.js`, and an Express API proxy for live NASA and orbital telemetry.
 
-## Overview
-https://infinity-universe.onrender.com
-
 **INFINITY UNIVERSE** pairs a curated editorial astronomy gallery with on-demand WebGL 3D scenes so mobile and desktop devices load quickly while delivering rich real-time shaders and NASA imagery when exploring objects in 3D.
 
 ## Key Features
