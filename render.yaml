@@ -3,11 +3,9 @@ services:
     name: infinity-universe
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: NODE_ENV=production node server/index.js
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: NASA_API_KEY
-        sync: false
+        value: DEMO_KEY

@@ -4,6 +4,9 @@
   "private": true,
   "description": "INFINITY UNIVERSE – Beyond Every Horizon: Interactive 3D Space Observatory",
   "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
   "scripts": {
     "dev": "concurrently \"npm.cmd run server\" \"npm.cmd run client\"",
     "client": "vite",
