@@ -1,47 +1,103 @@
 # INFINITY UNIVERSE — Interactive 3D Space Observatory
 
-An interactive 3D space observatory and scientific museum built with React, Vite, Three.js (`@react-three/fiber` & `@react-three/drei`), Tailwind CSS, `satellite.js`, and an Express API proxy for live NASA and orbital telemetry.
+[![INFINITY UNIVERSE CI](https://github.com/shashankshashank4023-cmyk/infinity-universe/actions/workflows/ci.yml/badge.svg)](https://github.com/shashankshashank4023-cmyk/infinity-universe/actions/workflows/ci.yml)
+![React 18](https://img.shields.io/badge/React-18-000000?style=flat&logo=react)
+![Three.js](https://img.shields.io/badge/Three.js-0.169%20WebGL-000000?style=flat&logo=threedotjs)
+![GLSL Shaders](https://img.shields.io/badge/Shaders-GLSL%20Raymarching-000000?style=flat)
+![NASA Open API](https://img.shields.io/badge/Telemetry-NASA%20%26%20TLE-000000?style=flat&logo=nasa)
+![License: MIT](https://img.shields.io/badge/License-MIT-000000?style=flat)
 
-**INFINITY UNIVERSE** pairs a curated editorial astronomy gallery with on-demand WebGL 3D scenes so mobile and desktop devices load quickly while delivering rich real-time shaders and NASA imagery when exploring objects in 3D.
+> **Beyond Every Horizon:** A real-time, GPU-adaptive WebGL 3D astrophysics observatory and living space museum pairing custom GLSL raymarched shaders, SGP4 orbital mechanics, and fault-tolerant live NASA telemetry.
 
-## Key Features
+### Live Deployments
+- **Primary Live Observatory (Vercel):** https://infinity-universe-dun.vercel.app/
+- **Full-Stack Express + Static Mirror (Render):** https://infinity-universe.onrender.com
 
-- **Milky Way & Extragalactic 3D Environments**: Multi-layer NASA-inspired barred-spiral Milky Way projection (`1024×1024`) paired with adaptive GPU star particles, rose-pink H-II regions, Andromeda (M31), Messier 87, and the Large Magellanic Cloud.
-- **Schwarzschild Black Hole 3D**: Raymarched geodesic black hole visualization (`Sagittarius A*` and `M87*`) on a `#000000` background with an inner photon-sphere ring, warped accretion disk, and Doppler beaming control.
-- **Solar System & Planetary Worlds**: Full interactive heliocentric system plus individual 3D views of the Sun (animated GLSL photosphere & corona), all eight planets using 2K NASA textures with bump/roughness relief, Saturn's ring shadows, and Earth's Moon.
-- **Nebulae, Pulsars & Asteroids**: 3D volumetric FBM emission nebulae (`Orion`, `Eagle`, `Carina`), tilted-dipole `Crab Pulsar` magnetosphere and radiation beams, 6 procedural Voronoi asteroids (`Bennu`, `Ryugu`, `Eros`, `Vesta`, `Ceres`, `Apophis`), and an instanced 2,400-body Main Asteroid Belt fly-through.
-- **Spacecraft & Live NASA Telemetry**: Track the International Space Station, Hubble, James Webb (L2), GPS, GOES-18, and deep-space probes alongside live Express API proxy feeds (`/api/nasa/apod`, `/api/nasa/neows`, `/api/nasa/mars-rover`, `/api/nasa/epic`, `/api/iss/position`, `/api/satellites/tle`).
-- **Observatory Tools**: Interactive 16:9 WebGL Documentary Theater (`CosmosFilmTheater`) with `.webm` capture, Planet Comparison & Scale visualizer, Cosmic Distance & Light-Year converter, Astrophysics Quiz, Search (`/`), bookmarks, and deep-linked object URLs (`#obj=<id>`).
+---
 
-## Tech Stack
+## Why This Stands Out Technically
 
-- **Frontend**: React 18, Vite 5, Tailwind CSS, Lucide Icons
-- **3D & Shaders**: Three.js (`0.169`), React Three Fiber, Drei, native `postprocessing` (Bloom & ACES Filmic tone mapping on high-tier desktops)
-- **Orbital Math & Backend**: `satellite.js`, Express (`server/index.js`) with upstream fallback handling
+Most 3D web demos load static `.glb` meshes and freeze on mobile GPUs or break when third-party APIs rate-limit. **INFINITY UNIVERSE** is architected like a resilient scientific visualization platform:
 
-## Installation & Running Locally
+1. **Custom GLSL Raymarched Schwarzschild Black Hole (`BlackHoleScene.jsx`):**
+   - Analytical ray-entry intersection onto a `rBound = 12.0` lensing sphere guarantees bounded ray integration across desktop and mobile GPUs.
+   - Models an exact `#000000` event horizon shadow, razor-sharp inner photon-sphere ring, warped equatorial accretion disk, and interactive relativistic **Doppler beaming** controls (`Sagittarius A*` and `M87*`).
+2. **Adaptive GPU Performance Tiering (`usePerformanceProfile.js`):**
+   - Dynamically scales particle budgets, shader step counts (`maxSteps`), and `postprocessing` (Bloom + ACES Filmic tone mapping) so mobile browsers render smoothly while desktop GPUs unlock full cinematic fidelity.
+3. **SGP4 Orbital Propagation & Resilient NASA Proxy (`server/index.js` + `satellite.js`):**
+   - Propagates real Two-Line Element (TLE) orbits client-side for ISS, Hubble, James Webb (L2), GPS, and GOES-18.
+   - Express telemetry gateway implements per-endpoint TTL caching, `AbortController` upstream timeouts (`8000ms`), and deterministic `fallbackData.js` snapshots so rate-limits (`DEMO_KEY`) or offline networks never degrade the UX.
+4. **Interactive Observatory Toolkit:**
+   - **16:9 WebGL Documentary Theater (`CosmosFilmTheater.jsx`):** Live canvas recording and `.webm` export.
+   - **Procedural Astrophysics Scenes:** Volumetric FBM emission nebulae (`Orion`, `Eagle`, `Carina`), tilted-dipole `Crab Pulsar` radiation cones, 6 procedural Voronoi asteroids, and an instanced 2,400-body Main Asteroid Belt fly-through.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    UI["React 18 + Tailwind Observatory"] -->|"Adaptive GPU Profile"| R3F["Three.js / React Three Fiber"]
+    R3F -->|"Custom GLSL"| BH["Schwarzschild Raymarched Black Hole"]
+    R3F -->|"Instanced Mesh + FBM"| COS["Milky Way, Nebulae, Pulsars & 2,400 Asteroids"]
+    UI -->|"SGP4 Propagation"| SAT["satellite.js Orbital Engine"]
+    UI -->|"/api/nasa/* & /api/iss/*"| API["Express Caching Proxy (server/index.js)"]
+    API -->|"8s Timeout + TTL Cache"| NASA["NASA APOD / NeoWs / EPIC / TLE"]
+    API -->|"Graceful Degradation"| FB["Verified Fallback Telemetry"]
+```
+
+---
+
+## Project Structure
+
+```text
+cosmos-3d/
+├── src/
+│   ├── components/     # 3D viewers (BlackHoleScene, NebulaScene, SolarSystemScene, CosmosFilmTheater, etc.)
+│   ├── scenes/         # AsteroidBeltScene, GalaxyViewer, HeroSpaceScene
+│   ├── hooks/          # usePerformanceProfile (GPU tiering)
+│   ├── services/       # NASADataService
+│   ├── data/           # Curated astrophysics catalog (cosmosCatalog.js)
+│   └── utils/          # Procedural & NASA texture generators + Web Audio synthesizer
+├── server/
+│   ├── index.js        # Express telemetry proxy with TTL cache & AbortController timeouts
+│   └── fallbackData.js # Deterministic resilience snapshots
+├── render.yaml         # Render Blueprint deployment
+└── vite.config.js      # Vite build & API proxy configuration
+```
+
+---
+
+## Quick Start
 
 ```bash
+git clone https://github.com/shashankshashank4023-cmyk/infinity-universe.git
+cd infinity-universe
 npm install
 cp .env.example .env
 ```
 
-Optional NASA Open API key (defaults safely to `DEMO_KEY` and cached reference fallbacks when offline/rate-limited):
+Optional environment variables (defaults safely to NASA `DEMO_KEY` and cached fallbacks):
 
 ```env
 NASA_API_KEY=your_nasa_api_key_here
 PORT=3001
 ```
 
-Start the Express API + Vite dev server (`:5173` proxying `/api` to `:3001`):
+Run both the Express telemetry proxy (`:3001`) and Vite dev client (`:5173`):
 
 ```bash
 npm run dev
 ```
 
-Or build and serve the production bundle on port `3001`:
+Or build and serve the production bundle:
 
 ```bash
 npm run build
 node server/index.js
 ```
+
+---
+
+## License
+Licensed under the [MIT License](LICENSE).
