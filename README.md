@@ -1,3 +1,5 @@
+[![INFINITY UNIVERSE — Explore, Learn, Discover, Beyond Limits](./public/images/infinity-universe-hero.jpg)](https://infinity-universe-dun.vercel.app/)
+
 # INFINITY UNIVERSE — Interactive 3D Space Observatory
 
 [![INFINITY UNIVERSE CI](https://github.com/shashankshashank4023-cmyk/infinity-universe/actions/workflows/ci.yml/badge.svg)](https://github.com/shashankshashank4023-cmyk/infinity-universe/actions/workflows/ci.yml)
